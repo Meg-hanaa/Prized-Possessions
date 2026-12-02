@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "name": "Placeholder Medal 001",
+    "sport": "Volleyball",
+    "year": 2015,
+    "front": "assets/medals/001-front.webp",
+    "back": "assets/medals/001-back.webp"
+  },
+  {
+    "id": 2,
+    "name": "Placeholder Medal 002",
+    "sport": "Table Tennis",
+    "year": 2020,
+    "front": "assets/medals/002-front.webp",
+    "back": "assets/medals/002-back.webp"
+  },
+  {
+    "id": 3,
+    "name": "Placeholder Medal 003",
+    "sport": "Swimming",
+    "year": 2010,
+    "front": "assets/medals/003-front.webp",
+    "back": "assets/medals/003-back.webp"
+  },
+  {
+    "id": 4,
+    "name": "Placeholder Medal 004",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/004-front.webp",
+    "back": "assets/medals/004-back.webp"
+  },
+  {
+    "id": 5,
+    "name": "Placeholder Medal 005",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/005-front.webp",
+    "back": "assets/medals/005-back.webp"
+  },
+  {
+    "id": 6,
+    "name": "Placeholder Medal 006",
+    "sport": "Chess",
+    "year": 2010,
+    "front": "assets/medals/006-front.webp",
+    "back": "assets/medals/006-back.webp"
+  },
+  {
+    "id": 7,
+    "name": "Placeholder Medal 007",
+    "sport": "Basketball",
+    "year": 2015,
+    "front": "assets/medals/007-front.webp",
+    "back": "assets/medals/007-back.webp"
+  },
+  {
+    "id": 8,
+    "name": "Placeholder Medal 008",
+    "sport": "Badminton",
+    "year": 2020,
+    "front": "assets/medals/008-front.webp",
+    "back": "assets/medals/008-back.webp"
+  },
+  {
+    "id": 9,
+    "name": "Placeholder Medal 009",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/009-front.webp",
+    "back": "assets/medals/009-back.webp"
+  },
+  {
+    "id": 10,
+    "name": "Placeholder Medal 010",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/010-front.webp",
+    "back": "assets/medals/010-back.webp"
+  },
+  {
+    "id": 11,
+    "name": "Placeholder Medal 011",
+    "sport": "Volleyball",
+    "year": 2020,
+    "front": "assets/medals/011-front.webp",
+    "back": "assets/medals/011-back.webp"
+  },
+  {
+    "id": 12,
+    "name": "Placeholder Medal 012",
+    "sport": "Table Tennis",
+    "year": 2010,
+    "front": "assets/medals/012-front.webp",
+    "back": "assets/medals/012-back.webp"
+  },
+  {
+    "id": 13,
+    "name": "Placeholder Medal 013",
+    "sport": "Swimming",
+    "year": 2015,
+    "front": "assets/medals/013-front.webp",
+    "back": "assets/medals/013-back.webp"
+  },
+  {
+    "id": 14,
+    "name": "Placeholder Medal 014",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/014-front.webp",
+    "back": "assets/medals/014-back.webp"
+  },
+  {
+    "id": 15,
+    "name": "Placeholder Medal 015",
+    "sport": "Football",
+    "year": 2010,
+    "front": "assets/medals/015-front.webp",
+    "back": "assets/medals/015-back.webp"
+  },
+  {
+    "id": 16,
+    "name": "Placeholder Medal 016",
+    "sport": "Chess",
+    "year": 2015,
+    "front": "assets/medals/016-front.webp",
+    "back": "assets/medals/016-back.webp"
+  },
+  {
+    "id": 17,
+    "name": "Placeholder Medal 017",
+    "sport": "Basketball",
+    "year": 2020,
+    "front": "assets/medals/017-front.webp",
+    "back": "assets/medals/017-back.webp"
+  },
+  {
+    "id": 18,
+    "name": "Placeholder Medal 018",
+    "sport": "Badminton",
+    "year": 2010,
+    "front": "assets/medals/018-front.webp",
+    "back": "assets/medals/018-back.webp"
+  },
+  {
+    "id": 19,
+    "name": "Placeholder Medal 019",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/019-front.webp",
+    "back": "assets/medals/019-back.webp"
+  },
+  {
+    "id": 20,
+    "name": "Placeholder Medal 020",
+    "sport": "Athletics",
+    "year": 2020,
+    "front": "assets/medals/020-front.webp",
+    "back": "assets/medals/020-back.webp"
+  },
+  {
+    "id": 21,
+    "name": "Placeholder Medal 021",
+    "sport": "Volleyball",
+    "year": 2010,
+    "front": "assets/medals/021-front.webp",
+    "back": "assets/medals/021-back.webp"
+  },
+  {
+    "id": 22,
+    "name": "Placeholder Medal 022",
+    "sport": "Table Tennis",
+    "year": 2015,
+    "front": "assets/medals/022-front.webp",
+    "back": "assets/medals/022-back.webp"
+  },
+  {
+    "id": 23,
+    "name": "Placeholder Medal 023",
+    "sport": "Swimming",
+    "year": 2020,
+    "front": "assets/medals/023-front.webp",
+    "back": "assets/medals/023-back.webp"
+  },
+  {
+    "id": 24,
+    "name": "Placeholder Medal 024",
+    "sport": "Football",
+    "year": 2010,
+    "front": "assets/medals/024-front.webp",
+    "back": "assets/medals/024-back.webp"
+  },
+  {
+    "id": 25,
+    "name": "Placeholder Medal 025",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/025-front.webp",
+    "back": "assets/medals/025-back.webp"
+  },
+  {
+    "id": 26,
+    "name": "Placeholder Medal 026",
+    "sport": "Chess",
+    "year": 2020,
+    "front": "assets/medals/026-front.webp",
+    "back": "assets/medals/026-back.webp"
+  },
+  {
+    "id": 27,
+    "name": "Placeholder Medal 027",
+    "sport": "Basketball",
+    "year": 2010,
+    "front": "assets/medals/027-front.webp",
+    "back": "assets/medals/027-back.webp"
+  },
+  {
+    "id": 28,
+    "name": "Placeholder Medal 028",
+    "sport": "Badminton",
+    "year": 2015,
+    "front": "assets/medals/028-front.webp",
+    "back": "assets/medals/028-back.webp"
+  },
+  {
+    "id": 29,
+    "name": "Placeholder Medal 029",
+    "sport": "Athletics",
+    "year": 2020,
+    "front": "assets/medals/029-front.webp",
+    "back": "assets/medals/029-back.webp"
+  },
+  {
+    "id": 30,
+    "name": "Placeholder Medal 030",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/030-front.webp",
+    "back": "assets/medals/030-back.webp"
+  },
+  {
+    "id": 31,
+    "name": "Placeholder Medal 031",
+    "sport": "Volleyball",
+    "year": 2015,
+    "front": "assets/medals/031-front.webp",
+    "back": "assets/medals/031-back.webp"
+  },
+  {
+    "id": 32,
+    "name": "Placeholder Medal 032",
+    "sport": "Table Tennis",
+    "year": 2020,
+    "front": "assets/medals/032-front.webp",
+    "back": "assets/medals/032-back.webp"
+  },
+  {
+    "id": 33,
+    "name": "Placeholder Medal 033",
+    "sport": "Swimming",
+    "year": 2010,
+    "front": "assets/medals/033-front.webp",
+    "back": "assets/medals/033-back.webp"
+  },
+  {
+    "id": 34,
+    "name": "Placeholder Medal 034",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/034-front.webp",
+    "back": "assets/medals/034-back.webp"
+  },
+  {
+    "id": 35,
+    "name": "Placeholder Medal 035",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/035-front.webp",
+    "back": "assets/medals/035-back.webp"
+  },
+  {
+    "id": 36,
+    "name": "Placeholder Medal 036",
+    "sport": "Chess",
+    "year": 2010,
+    "front": "assets/medals/036-front.webp",
+    "back": "assets/medals/036-back.webp"
+  },
+  {
+    "id": 37,
+    "name": "Placeholder Medal 037",
+    "sport": "Basketball",
+    "year": 2015,
+    "front": "assets/medals/037-front.webp",
+    "back": "assets/medals/037-back.webp"
+  },
+  {
+    "id": 38,
+    "name": "Placeholder Medal 038",
+    "sport": "Badminton",
+    "year": 2020,
+    "front": "assets/medals/038-front.webp",
+    "back": "assets/medals/038-back.webp"
+  },
+  {
+    "id": 39,
+    "name": "Placeholder Medal 039",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/039-front.webp",
+    "back": "assets/medals/039-back.webp"
+  },
+  {
+    "id": 40,
+    "name": "Placeholder Medal 040",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/040-front.webp",
+    "back": "assets/medals/040-back.webp"
+  },
+  {
+    "id": 41,
+    "name": "Placeholder Medal 041",
+    "sport": "Volleyball",
+    "year": 2020,
+    "front": "assets/medals/041-front.webp",
+    "back": "assets/medals/041-back.webp"
+  },
+  {
+    "id": 42,
+    "name": "Placeholder Medal 042",
+    "sport": "Table Tennis",
+    "year": 2010,
+    "front": "assets/medals/042-front.webp",
+    "back": "assets/medals/042-back.webp"
+  },
+  {
+    "id": 43,
+    "name": "Placeholder Medal 043",
+    "sport": "Swimming",
+    "year": 2015,
+    "front": "assets/medals/043-front.webp",
+    "back": "assets/medals/043-back.webp"
+  },
+  {
+    "id": 44,
+    "name": "Placeholder Medal 044",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/044-front.webp",
+    "back": "assets/medals/044-back.webp"
+  },
+  {
+    "id": 45,
+    "name": "Placeholder Medal 045",
+    "sport": "Football",
+    "year": 2010,
+    "front": "assets/medals/045-front.webp",
+    "back": "assets/medals/045-back.webp"
+  },
+  {
+    "id": 46,
+    "name": "Placeholder Medal 046",
+    "sport": "Chess",
+    "year": 2015,
+    "front": "assets/medals/046-front.webp",
+    "back": "assets/medals/046-back.webp"
+  },
+  {
+    "id": 47,
+    "name": "Placeholder Medal 047",
+    "sport": "Basketball",
+    "year": 2020,
+    "front": "assets/medals/047-front.webp",
+    "back": "assets/medals/047-back.webp"
+  },
+  {
+    "id": 48,
+    "name": "Placeholder Medal 048",
+    "sport": "Badminton",
+    "year": 2010,
+    "front": "assets/medals/048-front.webp",
+    "back": "assets/medals/048-back.webp"
+  },
+  {
+    "id": 49,
+    "name": "Placeholder Medal 049",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/049-front.webp",
+    "back": "assets/medals/049-back.webp"
+  },
+  {
+    "id": 50,
+    "name": "Placeholder Medal 050",
+    "sport": "Athletics",
+    "year": 2020,
+    "front": "assets/medals/050-front.webp",
+    "back": "assets/medals/050-back.webp"
+  },
+  {
+    "id": 51,
+    "name": "Placeholder Medal 051",
+    "sport": "Volleyball",
+    "year": 2010,
+    "front": "assets/medals/051-front.webp",
+    "back": "assets/medals/051-back.webp"
+  },
+  {
+    "id": 52,
+    "name": "Placeholder Medal 052",
+    "sport": "Table Tennis",
+    "year": 2015,
+    "front": "assets/medals/052-front.webp",
+    "back": "assets/medals/052-back.webp"
+  },
+  {
+    "id": 53,
+    "name": "Placeholder Medal 053",
+    "sport": "Swimming",
+    "year": 2020,
+    "front": "assets/medals/053-front.webp",
+    "back": "assets/medals/053-back.webp"
+  },
+  {
+    "id": 54,
+    "name": "Placeholder Medal 054",
+    "sport": "Football",
+    "year": 2010,
+    "front": "assets/medals/054-front.webp",
+    "back": "assets/medals/054-back.webp"
+  },
+  {
+    "id": 55,
+    "name": "Placeholder Medal 055",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/055-front.webp",
+    "back": "assets/medals/055-back.webp"
+  },
+  {
+    "id": 56,
+    "name": "Placeholder Medal 056",
+    "sport": "Chess",
+    "year": 2020,
+    "front": "assets/medals/056-front.webp",
+    "back": "assets/medals/056-back.webp"
+  },
+  {
+    "id": 57,
+    "name": "Placeholder Medal 057",
+    "sport": "Basketball",
+    "year": 2010,
+    "front": "assets/medals/057-front.webp",
+    "back": "assets/medals/057-back.webp"
+  },
+  {
+    "id": 58,
+    "name": "Placeholder Medal 058",
+    "sport": "Badminton",
+    "year": 2015,
+    "front": "assets/medals/058-front.webp",
+    "back": "assets/medals/058-back.webp"
+  },
+  {
+    "id": 59,
+    "name": "Placeholder Medal 059",
+    "sport": "Athletics",
+    "year": 2020,
+    "front": "assets/medals/059-front.webp",
+    "back": "assets/medals/059-back.webp"
+  },
+  {
+    "id": 60,
+    "name": "Placeholder Medal 060",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/060-front.webp",
+    "back": "assets/medals/060-back.webp"
+  },
+  {
+    "id": 61,
+    "name": "Placeholder Medal 061",
+    "sport": "Volleyball",
+    "year": 2015,
+    "front": "assets/medals/061-front.webp",
+    "back": "assets/medals/061-back.webp"
+  },
+  {
+    "id": 62,
+    "name": "Placeholder Medal 062",
+    "sport": "Table Tennis",
+    "year": 2020,
+    "front": "assets/medals/062-front.webp",
+    "back": "assets/medals/062-back.webp"
+  },
+  {
+    "id": 63,
+    "name": "Placeholder Medal 063",
+    "sport": "Swimming",
+    "year": 2010,
+    "front": "assets/medals/063-front.webp",
+    "back": "assets/medals/063-back.webp"
+  },
+  {
+    "id": 64,
+    "name": "Placeholder Medal 064",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/064-front.webp",
+    "back": "assets/medals/064-back.webp"
+  },
+  {
+    "id": 65,
+    "name": "Placeholder Medal 065",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/065-front.webp",
+    "back": "assets/medals/065-back.webp"
+  },
+  {
+    "id": 66,
+    "name": "Placeholder Medal 066",
+    "sport": "Chess",
+    "year": 2010,
+    "front": "assets/medals/066-front.webp",
+    "back": "assets/medals/066-back.webp"
+  },
+  {
+    "id": 67,
+    "name": "Placeholder Medal 067",
+    "sport": "Basketball",
+    "year": 2015,
+    "front": "assets/medals/067-front.webp",
+    "back": "assets/medals/067-back.webp"
+  },
+  {
+    "id": 68,
+    "name": "Placeholder Medal 068",
+    "sport": "Badminton",
+    "year": 2020,
+    "front": "assets/medals/068-front.webp",
+    "back": "assets/medals/068-back.webp"
+  },
+  {
+    "id": 69,
+    "name": "Placeholder Medal 069",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/069-front.webp",
+    "back": "assets/medals/069-back.webp"
+  },
+  {
+    "id": 70,
+    "name": "Placeholder Medal 070",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/070-front.webp",
+    "back": "assets/medals/070-back.webp"
+  },
+  {
+    "id": 71,
+    "name": "Placeholder Medal 071",
+    "sport": "Volleyball",
+    "year": 2020,
+    "front": "assets/medals/071-front.webp",
+    "back": "assets/medals/071-back.webp"
+  },
+  {
+    "id": 72,
+    "name": "Placeholder Medal 072",
+    "sport": "Table Tennis",
+    "year": 2010,
+    "front": "assets/medals/072-front.webp",
+    "back": "assets/medals/072-back.webp"
+  },
+  {
+    "id": 73,
+    "name": "Placeholder Medal 073",
+    "sport": "Swimming",
+    "year": 2015,
+    "front": "assets/medals/073-front.webp",
+    "back": "assets/medals/073-back.webp"
+  },
+  {
+    "id": 74,
+    "name": "Placeholder Medal 074",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/074-front.webp",
+    "back": "assets/medals/074-back.webp"
+  },
+  {
+    "id": 75,
+    "name": "Placeholder Medal 075",
+    "sport": "Football",
+    "year": 2010,
+    "front": "assets/medals/075-front.webp",
+    "back": "assets/medals/075-back.webp"
+  },
+  {
+    "id": 76,
+    "name": "Placeholder Medal 076",
+    "sport": "Chess",
+    "year": 2015,
+    "front": "assets/medals/076-front.webp",
+    "back": "assets/medals/076-back.webp"
+  },
+  {
+    "id": 77,
+    "name": "Placeholder Medal 077",
+    "sport": "Basketball",
+    "year": 2020,
+    "front": "assets/medals/077-front.webp",
+    "back": "assets/medals/077-back.webp"
+  },
+  {
+    "id": 78,
+    "name": "Placeholder Medal 078",
+    "sport": "Badminton",
+    "year": 2010,
+    "front": "assets/medals/078-front.webp",
+    "back": "assets/medals/078-back.webp"
+  },
+  {
+    "id": 79,
+    "name": "Placeholder Medal 079",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/079-front.webp",
+    "back": "assets/medals/079-back.webp"
+  },
+  {
+    "id": 80,
+    "name": "Placeholder Medal 080",
+    "sport": "Athletics",
+    "year": 2020,
+    "front": "assets/medals/080-front.webp",
+    "back": "assets/medals/080-back.webp"
+  },
+  {
+    "id": 81,
+    "name": "Placeholder Medal 081",
+    "sport": "Volleyball",
+    "year": 2010,
+    "front": "assets/medals/081-front.webp",
+    "back": "assets/medals/081-back.webp"
+  },
+  {
+    "id": 82,
+    "name": "Placeholder Medal 082",
+    "sport": "Table Tennis",
+    "year": 2015,
+    "front": "assets/medals/082-front.webp",
+    "back": "assets/medals/082-back.webp"
+  },
+  {
+    "id": 83,
+    "name": "Placeholder Medal 083",
+    "sport": "Swimming",
+    "year": 2020,
+    "front": "assets/medals/083-front.webp",
+    "back": "assets/medals/083-back.webp"
+  },
+  {
+    "id": 84,
+    "name": "Placeholder Medal 084",
+    "sport": "Football",
+    "year": 2010,
+    "front": "assets/medals/084-front.webp",
+    "back": "assets/medals/084-back.webp"
+  },
+  {
+    "id": 85,
+    "name": "Placeholder Medal 085",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/085-front.webp",
+    "back": "assets/medals/085-back.webp"
+  },
+  {
+    "id": 86,
+    "name": "Placeholder Medal 086",
+    "sport": "Chess",
+    "year": 2020,
+    "front": "assets/medals/086-front.webp",
+    "back": "assets/medals/086-back.webp"
+  },
+  {
+    "id": 87,
+    "name": "Placeholder Medal 087",
+    "sport": "Basketball",
+    "year": 2010,
+    "front": "assets/medals/087-front.webp",
+    "back": "assets/medals/087-back.webp"
+  },
+  {
+    "id": 88,
+    "name": "Placeholder Medal 088",
+    "sport": "Badminton",
+    "year": 2015,
+    "front": "assets/medals/088-front.webp",
+    "back": "assets/medals/088-back.webp"
+  },
+  {
+    "id": 89,
+    "name": "Placeholder Medal 089",
+    "sport": "Athletics",
+    "year": 2020,
+    "front": "assets/medals/089-front.webp",
+    "back": "assets/medals/089-back.webp"
+  },
+  {
+    "id": 90,
+    "name": "Placeholder Medal 090",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/090-front.webp",
+    "back": "assets/medals/090-back.webp"
+  },
+  {
+    "id": 91,
+    "name": "Placeholder Medal 091",
+    "sport": "Volleyball",
+    "year": 2015,
+    "front": "assets/medals/091-front.webp",
+    "back": "assets/medals/091-back.webp"
+  },
+  {
+    "id": 92,
+    "name": "Placeholder Medal 092",
+    "sport": "Table Tennis",
+    "year": 2020,
+    "front": "assets/medals/092-front.webp",
+    "back": "assets/medals/092-back.webp"
+  },
+  {
+    "id": 93,
+    "name": "Placeholder Medal 093",
+    "sport": "Swimming",
+    "year": 2010,
+    "front": "assets/medals/093-front.webp",
+    "back": "assets/medals/093-back.webp"
+  },
+  {
+    "id": 94,
+    "name": "Placeholder Medal 094",
+    "sport": "Football",
+    "year": 2015,
+    "front": "assets/medals/094-front.webp",
+    "back": "assets/medals/094-back.webp"
+  },
+  {
+    "id": 95,
+    "name": "Placeholder Medal 095",
+    "sport": "Football",
+    "year": 2020,
+    "front": "assets/medals/095-front.webp",
+    "back": "assets/medals/095-back.webp"
+  },
+  {
+    "id": 96,
+    "name": "Placeholder Medal 096",
+    "sport": "Chess",
+    "year": 2010,
+    "front": "assets/medals/096-front.webp",
+    "back": "assets/medals/096-back.webp"
+  },
+  {
+    "id": 97,
+    "name": "Placeholder Medal 097",
+    "sport": "Basketball",
+    "year": 2015,
+    "front": "assets/medals/097-front.webp",
+    "back": "assets/medals/097-back.webp"
+  },
+  {
+    "id": 98,
+    "name": "Placeholder Medal 098",
+    "sport": "Badminton",
+    "year": 2020,
+    "front": "assets/medals/098-front.webp",
+    "back": "assets/medals/098-back.webp"
+  },
+  {
+    "id": 99,
+    "name": "Placeholder Medal 099",
+    "sport": "Athletics",
+    "year": 2010,
+    "front": "assets/medals/099-front.webp",
+    "back": "assets/medals/099-back.webp"
+  },
+  {
+    "id": 100,
+    "name": "Placeholder Medal 100",
+    "sport": "Athletics",
+    "year": 2015,
+    "front": "assets/medals/100-front.webp",
+    "back": "assets/medals/100-back.webp"
+  }
+]

@@ -1,0 +1,162 @@
+/* ==========================================================
+   Act 1 — the opening curtain
+   ========================================================== */
+.show {
+  position: relative;
+  isolation: isolate;
+}
+/* spotlight + glow behind the medals (first screen only, fading out downward) */
+.stage-light {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 100vh; height: 100svh;
+  z-index: 0; pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, #000 55%, transparent 100%);
+          mask: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+/* curtains hang the full height of the gallery, so once drawn they frame every row */
+.curtain-layer {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 5; pointer-events: none;
+  overflow: hidden;
+}
+/* title, cue and dust live in the first screen only */
+.curtain-front {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 100vh; height: 100svh;
+  pointer-events: none;
+}
+
+/* ---------- Spotlight ---------- */
+.spotlight {
+  --spot-size: 22vmax;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.35;
+  background:
+    /* the pool of light on the stage floor */
+    radial-gradient(circle var(--spot-size) at 50% 48%,
+      rgba(255, 232, 178, 0.22) 0%,
+      rgba(241, 210, 122, 0.10) 40%,
+      rgba(13, 10, 8, 0) 100%),
+    /* the beam coming down from the fly loft */
+    linear-gradient(180deg, rgba(255, 236, 190, 0.10), rgba(255, 236, 190, 0) 70%);
+}
+.spotlight::after { /* soft vignette so the stage edges fall into darkness */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.dust {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none;
+}
+
+/* ---------- Curtain panels: built from individual drapes (folds) by curtain.js ---------- */
+.curtain {
+  position: absolute; top: 0; bottom: 0; width: 50.6%;
+  z-index: 5; pointer-events: none;
+}
+.curtain-left  { left: 0; }
+.curtain-right { right: 0; }
+
+.drape {
+  position: absolute; top: -20px; bottom: 0;
+  transform-origin: 0 0;
+}
+.drape .fold { box-shadow: -6px 0 12px rgba(0, 0, 0, 0.45); }
+.curtain-right .drape .fold { box-shadow: 6px 0 12px rgba(0, 0, 0, 0.45); }
+
+/* one fold of velvet: a soft cylinder of light and shadow with a rounded hem */
+.drape .fold {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  border-radius: 0 0 46% 46% / 0 0 18px 18px;
+  transform-origin: 50% 0;
+  background:
+    /* darker under the pelmet and toward the floor */
+    linear-gradient(180deg, rgba(0,0,0,0.5) 0, rgba(0,0,0,0) 160px, rgba(0,0,0,0) calc(100% - 260px), rgba(0,0,0,0.42) 100%),
+    /* the fold itself — highlight sits off-centre, like light from above-front */
+    linear-gradient(90deg,
+      #2c0508 0%,
+      var(--velvet-deep) 9%,
+      var(--velvet) 24%,
+      var(--velvet-light) calc(var(--hl, 42%) - 8%),
+      #c43a45 var(--hl, 42%),
+      var(--velvet-light) calc(var(--hl, 42%) + 9%),
+      var(--velvet) 72%,
+      var(--velvet-deep) 90%,
+      #2c0508 100%);
+  filter: brightness(var(--b, 1));
+  animation: drape-sway var(--sway-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+/* velvet nap (procedural noise, no image needed) */
+.drape .fold::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0.22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* gold bullion fringe following the curved hem */
+.drape .fold::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px;
+  background:
+    linear-gradient(180deg, var(--gold-bright), var(--gold) 50%, var(--gold-dim)) top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--gold) 0 1.5px, var(--gold-dim) 1.5px 2.5px, transparent 2.5px 4px) bottom / 100% 25px no-repeat;
+  -webkit-mask: linear-gradient(180deg, #000 60%, transparent);
+          mask: linear-gradient(180deg, #000 60%, transparent);
+}
+/* the fabric breathes slightly even before anyone scrolls */
+@keyframes drape-sway {
+  0%, 100% { transform: rotate(0deg) skewX(0deg); }
+  50%      { transform: rotate(var(--sway, 0.35deg)) skewX(calc(var(--sway, 0.35deg) * -1.6)); }
+}
+.curtains-still .drape .fold { animation-play-state: paused; }
+/* optional real texture: drop assets/textures/velvet.webp in and uncomment
+.drape .fold::before { background-image: url("../assets/textures/velvet.webp"); background-size: 400px; }
+*/
+
+/* ---------- Title stitched across the curtain ---------- */
+.curtain-title {
+  position: absolute; z-index: 8; left: 0; right: 0; top: 50%;
+  margin: calc(-1 * clamp(110px, 16vw, 190px)) auto 0;
+  width: min(92vw, 900px);
+  text-align: center;
+  padding: clamp(18px, 3vw, 40px) clamp(16px, 4vw, 56px);
+  pointer-events: none;
+}
+.curtain-title::before { /* embroidered "stitch" frame */
+  content: ""; position: absolute; inset: 0;
+  border: 2px dashed rgba(241, 210, 122, 0.55);
+  outline: 1px solid rgba(201, 162, 74, 0.35); outline-offset: 7px;
+  border-radius: 4px;
+}
+.curtain-title h1 {
+  font-size: clamp(2.6rem, 8vw, 6.8rem);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, var(--gold-bright) 10%, var(--gold) 55%, var(--gold-dim) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,0.55)) drop-shadow(0 0 18px rgba(0,0,0,0.5));
+}
+.curtain-title p {
+  margin: 0.6em 0 0;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+  color: var(--cream);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+/* ---------- Scroll cue ---------- */
+.scroll-cue {
+  position: absolute; z-index: 8; left: 0; right: 0; bottom: calc(6vh + 30px);
+  text-align: center; pointer-events: none;
+  font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+}
+.scroll-cue svg { display: block; margin: 8px auto 0; width: 22px; height: 22px; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+/* ---------- Reduced motion: no pin, curtains simply fade ---------- */
+.reduced-motion .scroll-cue svg,
+.reduced-motion .drape .fold { animation: none; }

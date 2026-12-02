@@ -1,0 +1,95 @@
+/* ==========================================================
+   The Hall of Medals — base: tokens, reset, typography
+   ========================================================== */
+:root {
+  /* Theatre palette */
+  --velvet-deep:   #4a0a0f;
+  --velvet:        #7a1018;
+  --velvet-light:  #a3202a;
+  --stage-black:   #0d0a08;
+  --gold:          #c9a24a;
+  --gold-bright:   #f1d27a;
+  --gold-dim:      #8a6d2c;
+  --brass:         #b08d3c;
+  --cream:         #f3e9d2;
+
+  /* Type */
+  --font-display: "Playfair Display", "Cormorant Garamond", serif;
+  --font-body:    "Cormorant Garamond", Georgia, serif;
+  --font-ui:      "Inter", system-ui, sans-serif;
+
+  /* Medal sizing */
+  --cols: 10;
+  --gap: clamp(6px, 0.75vw, 14px);
+  --medal-edge: #9c7a30;
+  --content-w: min(1880px, 97vw);
+
+  --ease-flip: cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+@media (max-width: 1024px) { :root { --cols: 5; } }
+@media (max-width: 600px)  { :root { --cols: 3; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--stage-black);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 55%, rgba(201, 162, 74, 0.08), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 100%, rgba(122, 16, 24, 0.18), transparent 70%);
+  background-attachment: fixed;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-weight: 600;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.35em;
+  color: var(--gold-bright);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  text-align: center;
+  margin: 0;
+}
+
+.ornament-rule {
+  display: flex; align-items: center; justify-content: center; gap: 0.8em;
+  color: var(--gold); font-size: 0.9rem; margin: 0.6rem auto 0;
+}
+.ornament-rule::before, .ornament-rule::after {
+  content: ""; width: clamp(40px, 8vw, 120px); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ornament-rule::after { transform: scaleX(-1); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
+
+/* Shown only when the page is opened straight from disk */
+.load-error {
+  position: fixed; inset: 0; z-index: 999; display: grid; place-items: center;
+  background: var(--stage-black); padding: 2rem; text-align: center;
+}
+.load-error div { max-width: 34rem; border: 1px solid var(--gold-dim); padding: 2rem; }
+.load-error code { font-family: var(--font-ui); font-size: 0.85rem; color: var(--gold-bright); }

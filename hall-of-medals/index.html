@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Hall of Medals</title>
+  <meta name="description" content="A Collection of 100 Medals, staged like a classic theatre performance.">
+  <meta name="theme-color" content="#0d0a08">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/curtain.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/finale.css">
+  <link rel="stylesheet" href="css/curtain-call.css">
+</head>
+<body>
+
+  <!-- ======================= THE SHOW: curtain + full medal grid =======================
+       The whole grid sits on stage from the start. This section is pinned while the
+       curtains open, then the page scrolls on through the rest of the grid. -->
+  <section id="gallery" class="show" aria-label="The Hall of Medals">
+    <div class="stage-light" aria-hidden="true"><div class="spotlight"></div></div>
+
+    <div class="gallery-content">
+      <p class="eyebrow">The Collection</p>
+      <div id="main-grid" class="medal-grid" role="list"></div>
+    </div>
+
+    <div id="curtain-stage" class="curtain-layer">
+      <div class="curtain curtain-left"  aria-hidden="true"></div>
+      <div class="curtain curtain-right" aria-hidden="true"></div>
+
+      <div class="curtain-front">
+      <canvas class="dust" aria-hidden="true"></canvas>
+      <div class="curtain-title">
+        <h1>The Hall of Medals</h1>
+        <p>A Collection of <span data-total>100</span> Medals</p>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        Scroll to begin
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE FINALE ======================= -->
+  <section id="finale" class="finale" aria-labelledby="finale-title">
+    <header class="finale-header">
+      <h2 id="finale-title">The Sports of the Collection</h2>
+      <div class="ornament-rule" aria-hidden="true">✦</div>
+    </header>
+
+    <div class="marquee marquee-text" data-direction="rtl" aria-label="Filter the collection by sport">
+      <div class="marquee-track" id="sports-track"></div>
+    </div>
+
+    <!-- divider: a glittering satin bow on a medal ribbon, with the collection's own medallion hanging from it -->
+    <div class="ribbon-divider">
+      <svg class="ribbon-band" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <g class="band band-left">
+          <path pathLength="1" class="band-edge"  d="M500,60 C440,60 410,38 340,40 C260,42 230,82 150,78 C90,75 50,52 0,56"/>
+          <path pathLength="1" class="band-gold"  d="M500,60 C440,60 410,38 340,40 C260,42 230,82 150,78 C90,75 50,52 0,56"/>
+          <path pathLength="1" class="band-red"   d="M500,60 C440,60 410,38 340,40 C260,42 230,82 150,78 C90,75 50,52 0,56"/>
+          <path pathLength="1" class="band-sheen" d="M500,60 C440,60 410,38 340,40 C260,42 230,82 150,78 C90,75 50,52 0,56"/>
+        </g>
+        <g class="band band-right">
+          <path pathLength="1" class="band-edge"  d="M500,60 C560,60 590,38 660,40 C740,42 770,82 850,78 C910,75 950,52 1000,56"/>
+          <path pathLength="1" class="band-gold"  d="M500,60 C560,60 590,38 660,40 C740,42 770,82 850,78 C910,75 950,52 1000,56"/>
+          <path pathLength="1" class="band-red"   d="M500,60 C560,60 590,38 660,40 C740,42 770,82 850,78 C910,75 950,52 1000,56"/>
+          <path pathLength="1" class="band-sheen" d="M500,60 C560,60 590,38 660,40 C740,42 770,82 850,78 C910,75 950,52 1000,56"/>
+        </g>
+      </svg>
+
+      <div class="bow-wrap">
+        <svg class="bow" viewBox="0 0 300 340" aria-hidden="true">
+          <defs>
+            <!-- satin: bright red with soft sheen -->
+            <linearGradient id="satin-tail" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8e0f1c"/><stop offset=".35" stop-color="#d81e32"/>
+              <stop offset=".55" stop-color="#ee3a4c"/><stop offset=".8" stop-color="#b8142a"/><stop offset="1" stop-color="#7a0b17"/>
+            </linearGradient>
+            <radialGradient id="satin-loop" cx=".42" cy=".35" r=".75">
+              <stop offset="0" stop-color="#f4505f"/><stop offset=".45" stop-color="#d81e32"/>
+              <stop offset=".85" stop-color="#9c1022"/><stop offset="1" stop-color="#6e0914"/>
+            </radialGradient>
+            <linearGradient id="satin-knot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f04a5a"/><stop offset=".5" stop-color="#c81a2e"/><stop offset="1" stop-color="#7e0c18"/>
+            </linearGradient>
+
+            <!-- glitter: sparse bright specks laid over the satin -->
+            <filter id="glitter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="7" result="n1"/>
+              <feColorMatrix in="n1" type="matrix" result="gold"
+                values="0 0 0 0 1   0 0 0 0 .86   0 0 0 0 .58   16 0 0 0 -11.2"/>
+              <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="23" result="n2"/>
+              <feColorMatrix in="n2" type="matrix" result="pink"
+                values="0 0 0 0 1   0 0 0 0 .45   0 0 0 0 .5   12 0 0 0 -7.9"/>
+              <feMerge result="specks"><feMergeNode in="pink"/><feMergeNode in="gold"/></feMerge>
+              <feComposite in="specks" in2="SourceGraphic" operator="in" result="clipped"/>
+              <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="clipped"/></feMerge>
+            </filter>
+
+            <g id="bow-half">
+              <!-- long tail with a forked (swallow-tail) end -->
+              <path d="M138,110 C112,160 62,238 6,312 L38,304 L40,337 C90,268 132,190 160,116 Z" fill="url(#satin-tail)" stroke="#d9b45c" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M144,122 C118,176 76,248 30,312" fill="none" stroke="#5e0712" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+              <path d="M154,120 C134,178 100,240 60,302" fill="none" stroke="#ff9aa4" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+              <!-- lower lobe of the loop -->
+              <path d="M150,100 C128,124 96,158 58,154 C34,152 26,132 38,118 C72,128 114,118 150,100 Z" fill="#a8132a" stroke="#d9b45c" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- main puffed loop -->
+              <path d="M150,92 C124,40 80,2 36,10 C4,18 -4,72 12,112 C28,148 84,146 118,124 C134,114 144,106 150,98 Z" fill="url(#satin-loop)" stroke="#d9b45c" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- shadow in the loop's opening -->
+              <path d="M150,96 C118,80 72,70 34,84 C66,94 112,100 150,100 Z" fill="#4a040c" opacity=".5"/>
+              <!-- fabric creases -->
+              <path d="M38,34 C66,32 104,52 136,84" fill="none" stroke="#ffb3ba" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24,70 C52,62 100,72 140,92" fill="none" stroke="#6a0712" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </defs>
+
+          <g filter="url(#glitter)">
+            <use href="#bow-half"/>
+            <use href="#bow-half" transform="translate(300,0) scale(-1,1)"/>
+            <!-- knot -->
+            <path d="M130,70 C138,63 162,63 170,70 C177,84 177,110 170,122 C162,129 138,129 130,122 C123,110 123,84 130,70 Z" fill="url(#satin-knot)" stroke="#d9b45c" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M136,76 C144,71 156,71 164,76" fill="none" stroke="#ffc2c8" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M134,104 C140,110 160,110 166,104" fill="none" stroke="#5e0712" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <!-- gold ring the medallion hangs from -->
+          <circle cx="150" cy="134" r="7" fill="none" stroke="#e2bd62" stroke-width="3.2"/>
+        </svg>
+        <div class="twinkles" aria-hidden="true"></div>
+
+        <div class="medallion-hanger">
+          <div class="medallion" tabindex="0" role="img" id="collection-medallion" aria-label="100 medals across 8 sports">
+            <div class="medallion-face medallion-front">
+              <span class="m-num" data-m="medals">100</span>
+              <span class="m-label">Medals</span>
+              <span class="m-sub" data-m="sports">8 Sports</span>
+            </div>
+            <div class="medallion-face medallion-back">
+              <span class="m-star">✦</span>
+              <span class="m-label">The Hall<br>of Medals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee marquee-images" data-direction="ltr" aria-label="Medal carousel">
+      <div class="marquee-track" id="images-track"></div>
+    </div>
+  </section>
+
+  <!-- ======================= CURTAIN CALL: the follow-spot =======================
+       A dark stage. The cursor is a spotlight; hidden in the dark are all the medals,
+       arranged to spell the size of the collection. -->
+  <section id="curtain-call" class="curtain-call" aria-labelledby="call-title">
+    <div class="call-stage">
+      <p class="eyebrow call-eyebrow">Curtain Call</p>
+      <h2 id="call-title" class="call-title">Every medal, a story.</h2>
+      <div class="mosaic" id="mosaic" role="img" aria-label="All the medals arranged to spell 100"></div>
+      <p class="call-thanks">Thank you for visiting the Hall of Medals.</p>
+    </div>
+
+    <div class="call-beam" aria-hidden="true"></div>
+    <div class="darkness" aria-hidden="true"></div>
+    <canvas class="confetti" aria-hidden="true"></canvas>
+
+    <div class="call-ui">
+      <p class="call-hint" aria-live="polite">
+        <span class="found"><strong id="found-count">0</strong> / <span id="found-total">100</span> medals found</span>
+        <span class="hint-how" id="hint-how">Move the spotlight across the stage</span>
+      </p>
+      <div class="call-buttons">
+        <button type="button" class="call-btn" id="house-lights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+          Bring up the house lights
+        </button>
+        <button type="button" class="call-btn" id="encore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          Encore
+        </button>
+      </div>
+    </div>
+
+    <div class="stage-lip" aria-hidden="true"><div class="footlights"></div></div>
+  </section>
+
+  <!-- ======================= FIXED UI ======================= -->
+  <div class="counter" id="counter" aria-live="polite">
+    <span class="counter-label" id="counter-label">100 Medals</span>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn medal sound on">
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    </button>
+  </div>
+
+  <div class="filter-pill" id="filter-pill" role="status" aria-hidden="true">
+    <span>Showing: <strong id="filter-text"></strong></span>
+    <button type="button" id="filter-clear" aria-label="Clear filter" tabindex="-1">✕</button>
+  </div>
+
+  <!-- GSAP + ScrollTrigger (CDN, with local fallback for offline use) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script>
+    if (!window.gsap) document.write('<script src="js/vendor/gsap.min.js"><\/script>');
+  </script>
+  <script>
+    if (!window.ScrollTrigger) document.write('<script src="js/vendor/ScrollTrigger.min.js"><\/script>');
+  </script>
+
+  <script src="js/utils.js"></script>
+  <script src="js/curtain.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/curtain-call.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

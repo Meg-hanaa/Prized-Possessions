@@ -1,0 +1,239 @@
+/* ==========================================================
+   Act 2 — the medal grid, flip, sheen, counter
+   ========================================================== */
+.gallery-content {
+  position: relative; z-index: 1;
+  padding: clamp(28px, 6vh, 64px) 0 clamp(80px, 14vh, 160px);
+}
+.gallery-content .eyebrow { margin-bottom: clamp(14px, 2.4vh, 28px); }
+
+.medal-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gap);
+  width: var(--content-w);
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- One medal ---------- */
+.medal {
+  position: relative;
+  margin: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.medal-disc {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  perspective: 1000px;
+  transition: transform 0.45s var(--ease-flip);
+  cursor: pointer;
+}
+
+/* warm shadow pooled under the medal; grows on hover */
+.medal-shadow {
+  position: absolute; left: 12%; right: 12%; bottom: -6%; height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.65), rgba(0,0,0,0) 70%);
+  transition: transform 0.45s var(--ease-flip), opacity 0.45s;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.medal-inner {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-flip);
+}
+
+.medal-face {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+  background: radial-gradient(circle at 35% 30%, #3a2a12, #120d08 70%); /* shows while the image loads */
+}
+.medal-front { transform: translateZ(3px); }
+.medal-back  { transform: rotateY(180deg) translateZ(3px); }
+
+.medal-face img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  user-select: none; -webkit-user-drag: none;
+}
+
+/* metallic edge: thin stacked discs that only read while the coin is mid-turn */
+.medal-edge { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.edge-layer {
+  position: absolute; inset: 1.5%;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, var(--gold-dim), var(--gold-bright), var(--medal-edge), var(--gold), var(--gold-dim), var(--gold-bright), var(--medal-edge), var(--gold-dim));
+  transform: translateZ(var(--z));
+}
+
+/* cursor-tracked sheen */
+.sheen {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at var(--sx, 30%) var(--my, 25%), rgba(255, 250, 230, 0.75), rgba(255, 250, 230, 0) 42%),
+    linear-gradient(125deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.18) 48%, rgba(255,255,255,0) 60%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.medal-front .sheen { --sx: var(--mx, 30%); }
+.medal-back  .sheen { --sx: var(--mxb, 70%); } /* back face is mirrored, so x runs the other way */
+.can-hover .medal:hover .sheen { opacity: 1; }
+
+/* touch: one sheen sweep per tap */
+.sheen.is-sweeping {
+  opacity: 1;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,250,230,0.85) 50%, rgba(255,255,255,0) 70%) no-repeat;
+  background-size: 250% 100%;
+  animation: sweep 0.8s ease-out forwards;
+}
+@keyframes sweep { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+
+/* ---------- Flip + lift ---------- */
+.can-hover .medal:hover .medal-inner,
+.medal.is-flipped .medal-inner { transform: rotateY(180deg); }
+
+.can-hover .medal:hover .medal-disc,
+.medal:focus-visible .medal-disc,
+.medal.is-flipped .medal-disc { transform: translateY(-6px) scale(1.04); }
+
+.can-hover .medal:hover .medal-shadow,
+.medal.is-flipped .medal-shadow { transform: translateY(10px) scale(1.25); opacity: 0.45; filter: blur(3px); }
+
+.medal.is-animating .medal-inner { will-change: transform; }
+
+.medal:focus-visible .medal-disc::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid var(--gold-bright);
+  box-shadow: 0 0 14px rgba(241, 210, 122, 0.55);
+}
+
+/* ---------- Captions ---------- */
+.medal-caption {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.medal-name {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: clamp(0.72rem, 1.6vw, 0.95rem);
+}
+.medal-meta {
+  font-family: var(--font-ui);
+  color: var(--cream);
+  opacity: 0.8;
+  font-size: clamp(0.6rem, 1.2vw, 0.72rem);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+/* desktop: captions appear on hover/focus only */
+@media (min-width: 1025px) {
+  .medal-caption {
+    position: absolute; left: 50%; top: calc(100% + 4px); z-index: 20;
+    width: max-content; max-width: 220px;
+    transform: translate(-50%, -4px);
+    padding: 6px 12px;
+    background: rgba(13, 10, 8, 0.92);
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .medal:hover .medal-caption,
+  .medal:focus-visible .medal-caption { opacity: 1; transform: translate(-50%, 0); }
+  .medal:hover, .medal:focus-visible { z-index: 10; }
+}
+
+/* ---------- Filter state ---------- */
+.is-filtering .medal:not(.is-match) .medal-disc,
+.is-filtering .medal:not(.is-match) .medal-caption { opacity: 0.2; filter: grayscale(0.8); }
+.medal-disc { transition: transform 0.45s var(--ease-flip), opacity 0.5s ease, filter 0.5s ease; }
+.is-filtering .medal.is-match .medal-disc::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(241, 210, 122, 0.75), 0 0 22px rgba(241, 210, 122, 0.45);
+  pointer-events: none;
+}
+
+.filter-pill {
+  position: fixed; z-index: 60; top: 18px; left: 50%;
+  transform: translate(-50%, -140%);
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px 8px 18px;
+  background: rgba(13, 10, 8, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+  font-family: var(--font-ui); font-size: 0.85rem; color: var(--cream);
+  visibility: hidden;
+  transition: transform 0.4s var(--ease-flip), visibility 0s linear 0.4s;
+}
+.filter-pill.is-visible { transform: translate(-50%, 0); visibility: visible; transition: transform 0.4s var(--ease-flip); }
+.filter-pill strong { color: var(--gold-bright); font-weight: 600; }
+.filter-pill button {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--gold-dim); color: var(--gold-bright);
+  font-size: 0.9rem; line-height: 1;
+}
+.filter-pill button:hover { background: var(--velvet); }
+
+/* ---------- Fixed counter plaque ---------- */
+.counter {
+  position: fixed; z-index: 50; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px);
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px 8px 16px;
+  background: linear-gradient(180deg, rgba(26, 18, 12, 0.96), rgba(13, 10, 8, 0.96));
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 74, 0.35); outline-offset: 3px;
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity 0.4s, transform 0.4s, visibility 0s linear 0.4s;
+}
+.counter.is-visible { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s, transform 0.4s; }
+.counter-label {
+  display: inline-block; min-width: 8.5em; text-align: center;
+  font-family: var(--font-display); font-size: 1.05rem; color: var(--gold-bright);
+  font-variant-numeric: lining-nums;
+}
+.sound-toggle {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+}
+.sound-toggle:hover { background: rgba(122, 16, 24, 0.6); }
+.sound-toggle svg { width: 16px; height: 16px; }
+.sound-toggle .icon-on { display: none; }
+.sound-toggle[aria-pressed="true"] .icon-on { display: block; }
+.sound-toggle[aria-pressed="true"] .icon-off { display: none; }
+
+/* ---------- Reduced motion: crossfade instead of 3D flip ---------- */
+.reduced-motion .medal-inner,
+.reduced-motion .medal-disc { transition: none; }
+.reduced-motion .medal-face { transition: opacity 0.4s; backface-visibility: visible; -webkit-backface-visibility: visible; }
+.reduced-motion .medal-back { transform: none; opacity: 0; }
+.reduced-motion .medal-front { transform: none; }
+.reduced-motion .medal-edge,
+.reduced-motion .sheen { display: none; }
+.reduced-motion.can-hover .medal:hover .medal-inner,
+.reduced-motion .medal.is-flipped .medal-inner { transform: none; }
+.reduced-motion.can-hover .medal:hover .medal-back,
+.reduced-motion .medal.is-flipped .medal-back { opacity: 1; }
+.reduced-motion.can-hover .medal:hover .medal-front,
+.reduced-motion .medal.is-flipped .medal-front { opacity: 0; }

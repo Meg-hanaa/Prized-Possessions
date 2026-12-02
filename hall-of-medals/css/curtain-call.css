@@ -1,0 +1,163 @@
+/* ==========================================================
+   Curtain Call — a dark stage lit only by a follow-spot
+   ========================================================== */
+.curtain-call {
+  --spot-r: clamp(140px, 15vw, 225px);   /* spotlight radius */
+  --sx: 50%; --sy: 45%;                  /* spotlight position (set by JS) */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #0a0706;
+  cursor: none;
+  touch-action: pan-y;
+}
+.curtain-call.house-up { cursor: auto; }
+
+/* ---------- what's on stage (lit only by the spot) ---------- */
+.call-stage {
+  position: relative;            /* no z-index: found medals rise above the darkness */
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(56px, 9vh, 100px) 4vw clamp(190px, 26vh, 240px);
+  text-align: center;
+}
+.call-eyebrow {
+  position: relative; z-index: 4;          /* always faintly visible, gives context in the dark */
+  opacity: 0.55;
+}
+.call-title {
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0.3em 0 clamp(24px, 4vh, 44px);
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold) 60%, var(--gold-dim));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.call-thanks {
+  margin: clamp(24px, 4vh, 44px) 0 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-style: italic;
+  color: var(--cream);
+}
+
+/* ---------- the "100" mosaic ---------- */
+.mosaic {
+  --cell: min(57px, 4.5vw);
+  display: grid;
+  grid-template-columns: repeat(var(--mcols, 19), var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: calc(var(--cell) * 0.12);
+}
+.mosaic-medal {
+  position: relative;
+  border-radius: 50%;
+  transition: transform 0.35s var(--ease-flip), filter 0.35s, opacity 0.6s;
+}
+.mosaic-medal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+/* found: stays faintly visible above the dark, so the number builds up */
+.mosaic-medal.is-seen { z-index: 3; opacity: 0.42; filter: saturate(0.7) brightness(0.8); }
+/* in the beam right now */
+.mosaic-medal.is-lit {
+  z-index: 3; opacity: 1;
+  transform: scale(1.22);
+  filter: brightness(1.15) drop-shadow(0 0 10px rgba(255, 226, 160, 0.75));
+}
+
+/* ---------- light + darkness ---------- */
+.darkness {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle var(--spot-r) at var(--sx) var(--sy),
+    rgba(6, 4, 3, 0) 0%,
+    rgba(6, 4, 3, 0) 52%,
+    rgba(6, 4, 3, 0.7) 78%,
+    rgba(6, 4, 3, 0.975) 100%);
+  transition: opacity 1.6s ease;
+}
+/* warm pool of light where the spot lands */
+.call-beam {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(circle calc(var(--spot-r) * 0.9) at var(--sx) var(--sy), rgba(255, 226, 160, 0.13), transparent 70%);
+  mix-blend-mode: screen;
+  transition: opacity 1.2s ease;
+}
+
+.house-up .darkness,
+.house-up .call-beam { opacity: 0; }
+.house-up .mosaic-medal { z-index: 3; opacity: 1; filter: none; }
+
+.confetti {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 5; pointer-events: none;
+}
+
+/* ---------- UI above the dark ---------- */
+.call-ui {
+  position: absolute; left: 0; right: 0; z-index: 6;
+  bottom: calc(clamp(70px, 11vh, 110px) + 22px);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 0 4vw;
+  pointer-events: none;
+}
+.call-ui > * { pointer-events: auto; }
+.call-buttons, .call-btn { cursor: pointer; }
+.call-hint {
+  margin: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px;
+  font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cream);
+}
+.call-hint .found strong { color: var(--gold-bright); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hint-how { opacity: 0.6; }
+.house-up .hint-how { display: none; }
+
+.call-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.call-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(13, 10, 8, 0.75);
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.call-btn svg { width: 17px; height: 17px; }
+.call-btn:hover, .call-btn:focus-visible { background: var(--velvet); color: var(--cream); box-shadow: 0 0 22px rgba(201, 162, 74, 0.35); }
+.house-up #house-lights { display: none; }
+
+/* ---------- the stage lip + footlights ---------- */
+.stage-lip {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  height: clamp(70px, 11vh, 110px);
+  background:
+    linear-gradient(180deg, var(--gold-bright), var(--gold) 2px, var(--gold-dim) 4px, transparent 5px),
+    linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6)),
+    repeating-linear-gradient(90deg, #22150b 0 2px, #33200f 2px 118px, #2c1b0e 118px 120px),
+    #2a190d;
+  box-shadow: 0 -18px 40px rgba(0,0,0,0.5);
+}
+.footlights {
+  position: absolute; left: 4%; right: 4%; top: -9px;
+  display: flex; justify-content: space-between;
+}
+.footlight {
+  width: 18px; height: 11px;
+  border-radius: 9px 9px 3px 3px;
+  background: radial-gradient(circle at 50% 30%, #fff3cf, #e8b860 50%, #a8701e);
+  box-shadow: 0 0 6px 1px rgba(255, 214, 130, 0.45);
+  opacity: 0.55;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+  transition-delay: var(--d, 0s);
+}
+.house-up .footlight {
+  opacity: 1;
+  box-shadow: 0 0 10px 3px rgba(255, 214, 130, 0.75), 0 -14px 34px 8px rgba(255, 214, 130, 0.22);
+}
+@media (max-width: 600px) { .footlight { width: 12px; height: 8px; } }
+
+/* ---------- reduced motion: lights already up, no follow-spot ---------- */
+.reduced-motion .curtain-call { cursor: auto; }
+.reduced-motion .darkness, .reduced-motion .call-beam { display: none; }
+.reduced-motion .mosaic-medal { z-index: 3; opacity: 1; filter: none; transition: none; }
