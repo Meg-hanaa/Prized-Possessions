@@ -182,6 +182,9 @@
     const frag = document.createDocumentFragment();
     medals.forEach((m, i) => {
       const el = createMedal(m, { eager: i < 40 });
+      // shimmer travels across the grid as a diagonal wave
+      const cols = U.columns();
+      el.querySelector(".medal-tile").style.setProperty("--sd", `${(((i % cols) + Math.floor(i / cols)) * 0.18).toFixed(2)}s`);
       frag.appendChild(el);
       backObserver.observe(el);
     });

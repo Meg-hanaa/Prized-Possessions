@@ -31,16 +31,55 @@
   aspect-ratio: 1 / 1;
   padding: 8%;
   border-radius: 4px;
-  background: #00d4d4;
+  overflow: hidden;
+  isolation: isolate;
+  /* shimmery blue velvet: light catching the pile at the top, deep blue in the folds */
+  background:
+    radial-gradient(ellipse 90% 70% at 28% 18%, rgba(120, 170, 255, 0.55), rgba(120, 170, 255, 0) 60%),
+    radial-gradient(ellipse 80% 60% at 80% 95%, rgba(4, 10, 48, 0.75), rgba(4, 10, 48, 0) 70%),
+    linear-gradient(150deg, #2a5ae0 0%, #1035ac 38%, #0b2584 68%, #071856 100%);
   border: 2px solid var(--gold);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 0 18px rgba(2, 8, 40, 0.65),
+    0 6px 16px rgba(0, 0, 0, 0.45);
   transition: border-color 0.35s, box-shadow 0.35s, opacity 0.5s ease, filter 0.5s ease;
+}
+/* velvet pile + fine glitter */
+.medal-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='1' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 1  16 0 0 0 -11.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+/* the shimmer: a soft band of light that drifts across the velvet */
+.medal-tile::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -90%; width: 90%;
+  z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, rgba(150, 190, 255, 0) 0%, rgba(150, 190, 255, 0.16) 30%, rgba(200, 225, 255, 0.34) 50%, rgba(150, 190, 255, 0.16) 70%, rgba(150, 190, 255, 0) 100%);
+  filter: blur(6px);
+  transform: translateX(0) skewX(-12deg);
+  mix-blend-mode: screen;
+  animation: velvet-shimmer 6.5s ease-in-out infinite;
+  animation-delay: var(--sd, 0s);
+}
+@keyframes velvet-shimmer {
+  0%, 55%  { transform: translateX(0) skewX(-12deg); opacity: 0; }
+  60%      { opacity: 1; }
+  85%      { opacity: 1; }
+  100%     { transform: translateX(230%) skewX(-12deg); opacity: 0; }
+}
+
 }
 .can-hover .medal:hover .medal-tile,
 .medal:focus-visible .medal-tile,
 .medal.is-flipped .medal-tile {
   border-color: var(--gold-bright);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(241, 210, 122, 0.3);
+  box-shadow:
+    inset 0 0 18px rgba(2, 8, 40, 0.55),
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(241, 210, 122, 0.3);
 }
 
 .medal-disc {
@@ -264,7 +303,8 @@
 .reduced-motion .medal-back { transform: none; opacity: 0; }
 .reduced-motion .medal-front { transform: none; }
 .reduced-motion .medal-edge,
-.reduced-motion .sheen { display: none; }
+.reduced-motion .sheen,
+.reduced-motion .medal-tile::after { display: none; }
 .reduced-motion.can-hover .medal:hover .medal-inner,
 .reduced-motion .medal.is-flipped .medal-inner { transform: none; }
 .reduced-motion.can-hover .medal:hover .medal-back,
