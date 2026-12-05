@@ -31,27 +31,16 @@
   aspect-ratio: 1 / 1;
   padding: 8%;
   border-radius: 4px;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(241, 210, 122, 0.10), rgba(241, 210, 122, 0) 62%),
-    linear-gradient(160deg, #2a1a10 0%, #170e09 55%, #0f0906 100%);
-  border: 1px solid rgba(201, 162, 74, 0.42);
-  box-shadow:
-    inset 0 0 0 3px rgba(13, 10, 8, 0.85),
-    inset 0 0 0 4px rgba(201, 162, 74, 0.16),
-    inset 0 10px 24px rgba(0, 0, 0, 0.55),
-    0 6px 16px rgba(0, 0, 0, 0.45);
+  background: #0000FF;
+  border: 1px solid rgba(201, 162, 74, 0.6);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
   transition: border-color 0.35s, box-shadow 0.35s, opacity 0.5s ease, filter 0.5s ease;
 }
 .can-hover .medal:hover .medal-tile,
 .medal:focus-visible .medal-tile,
 .medal.is-flipped .medal-tile {
-  border-color: rgba(241, 210, 122, 0.75);
-  box-shadow:
-    inset 0 0 0 3px rgba(13, 10, 8, 0.85),
-    inset 0 0 0 4px rgba(241, 210, 122, 0.28),
-    inset 0 10px 24px rgba(0, 0, 0, 0.55),
-    0 6px 16px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(241, 210, 122, 0.18);
+  border-color: var(--gold-bright);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(241, 210, 122, 0.3);
 }
 
 .medal-disc {
