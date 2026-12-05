@@ -31,7 +31,7 @@
   aspect-ratio: 1 / 1;
   padding: 8%;
   border-radius: 4px;
-  background: #151B54;
+  background: #0147AB;
   border: 2px solid var(--gold);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
   transition: border-color 0.35s, box-shadow 0.35s, opacity 0.5s ease, filter 0.5s ease;
