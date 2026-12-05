@@ -123,17 +123,19 @@
     }
 
     el.innerHTML = `
-      <div class="medal-disc">
-        <span class="medal-shadow"></span>
-        <div class="medal-inner">
-          <div class="medal-face medal-front">
-            <img alt="Front of ${escapeAttr(m.name)}${yearTxt}" ${eager ? 'fetchpriority="high"' : ""} decoding="async" width="600" height="600">
-            <span class="sheen"></span>
-          </div>
-          <div class="medal-edge">${edges}</div>
-          <div class="medal-face medal-back">
-            <img alt="Back of ${escapeAttr(m.name)}${yearTxt}" decoding="async" width="600" height="600">
-            <span class="sheen"></span>
+      <div class="medal-tile">
+        <div class="medal-disc">
+          <span class="medal-shadow"></span>
+          <div class="medal-inner">
+            <div class="medal-face medal-front">
+              <img alt="Front of ${escapeAttr(m.name)}${yearTxt}" ${eager ? 'fetchpriority="high"' : ""} decoding="async" width="600" height="600">
+              <span class="sheen"></span>
+            </div>
+            <div class="medal-edge">${edges}</div>
+            <div class="medal-face medal-back">
+              <img alt="Back of ${escapeAttr(m.name)}${yearTxt}" decoding="async" width="600" height="600">
+              <span class="sheen"></span>
+            </div>
           </div>
         </div>
       </div>
