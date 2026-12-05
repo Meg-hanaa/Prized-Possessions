@@ -43,7 +43,7 @@
 
 /* ---------- the "100" mosaic ---------- */
 .mosaic {
-  --cell: min(57px, 4.5vw);
+  --cell: min(55px, 4.45vw);
   display: grid;
   grid-template-columns: repeat(var(--mcols, 19), var(--cell));
   grid-auto-rows: var(--cell);

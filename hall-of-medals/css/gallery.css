@@ -194,9 +194,12 @@
 
 /* ---------- Fixed counter plaque ---------- */
 .counter {
-  position: fixed; z-index: 50; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px);
+  position: fixed; z-index: 50;
+  right: calc(clamp(12px, 2vw, 28px) + var(--sound-w, 132px) + 12px);   /* sits left of the sound button */
+  bottom: clamp(12px, 2vw, 28px);
+  height: 44px;
   display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px 8px 16px;
+  padding: 0 16px;
   background: linear-gradient(180deg, rgba(26, 18, 12, 0.96), rgba(13, 10, 8, 0.96));
   border: 1px solid var(--gold);
   outline: 1px solid rgba(201, 162, 74, 0.35); outline-offset: 3px;
@@ -211,17 +214,30 @@
   font-family: var(--font-display); font-size: 1.05rem; color: var(--gold-bright);
   font-variant-numeric: lining-nums;
 }
+/* sound toggle — its own button, on screen for the whole show */
 .sound-toggle {
-  width: 32px; height: 32px; border-radius: 50%;
-  display: grid; place-items: center;
-  border: 1px solid var(--gold-dim);
+  position: fixed; z-index: 55;
+  right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px);
+  height: 44px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 74, 0.35); outline-offset: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(26, 18, 12, 0.96), rgba(13, 10, 8, 0.96));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   color: var(--gold-bright);
+  font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
 }
-.sound-toggle:hover { background: rgba(122, 16, 24, 0.6); }
-.sound-toggle svg { width: 16px; height: 16px; }
+.sound-toggle:hover { background: var(--velvet); }
+.sound-toggle[aria-pressed="true"] { box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 18px rgba(241, 210, 122, 0.3); }
+.sound-toggle svg { width: 18px; height: 18px; flex: none; }
 .sound-toggle .icon-on { display: none; }
 .sound-toggle[aria-pressed="true"] .icon-on { display: block; }
 .sound-toggle[aria-pressed="true"] .icon-off { display: none; }
+@media (max-width: 600px) { .sound-label { display: none; } .sound-toggle { padding: 0 12px; } :root { --sound-w: 44px; } }
 
 /* ---------- Reduced motion: crossfade instead of 3D flip ---------- */
 .reduced-motion .medal-inner,

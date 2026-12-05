@@ -22,13 +22,13 @@
   --cols: 10;
   --gap: clamp(6px, 0.75vw, 14px);
   --medal-edge: #9c7a30;
-  --content-w: min(1880px, 97vw);
+  --content-w: min(1850px, 96vw);
 
   --ease-flip: cubic-bezier(0.4, 0.2, 0.2, 1);
 }
 
-@media (max-width: 1024px) { :root { --cols: 5; } }
-@media (max-width: 600px)  { :root { --cols: 3; } }
+@media (max-width: 1024px) { :root { --cols: 5; --content-w: 92vw; } }
+@media (max-width: 600px)  { :root { --cols: 3; --content-w: 89vw; } } /* room for the drawn-back curtains */
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }

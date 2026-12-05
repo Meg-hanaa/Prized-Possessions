@@ -52,7 +52,7 @@
   <!-- ======================= THE FINALE ======================= -->
   <section id="finale" class="finale" aria-labelledby="finale-title">
     <header class="finale-header">
-      <h2 id="finale-title">The Sports of the Collection</h2>
+      <h2 id="finale-title">Where the Medals Were Won</h2>
       <div class="ornament-rule" aria-hidden="true">✦</div>
     </header>
 
@@ -195,11 +195,14 @@
   <!-- ======================= FIXED UI ======================= -->
   <div class="counter" id="counter" aria-live="polite">
     <span class="counter-label" id="counter-label">100 Medals</span>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn medal sound on">
-      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-    </button>
   </div>
+
+  <!-- sound toggle: always on screen -->
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn medal sound on">
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <span class="sound-label">Sound off</span>
+  </button>
 
   <div class="filter-pill" id="filter-pill" role="status" aria-hidden="true">
     <span>Showing: <strong id="filter-text"></strong></span>

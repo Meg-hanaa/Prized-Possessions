@@ -47,5 +47,5 @@ The carousel shows the same `front`/`back` files inside gilded 16:9 landscape fr
 ## How the curtain reveal works
 `gallery.js` renders all medals, measures how many rows fit on the stage (1–3), and moves those into `#stage-grid` inside the pinned curtain section. The rest of the grid sits underneath the stage and slides up to meet them as the curtains part. Each curtain is made of ~13 individual folds (generated in `curtain.js`) that sway slightly at rest and bunch toward the sides when drawn, with the hem trailing behind.
 
-## The ending
-`js/curtain-call.js`: when the last section scrolls in, the footlights come up, the stats count up, gold confetti falls, and **Encore** scrolls back to the top so the show plays again.
+## The ending — Curtain Call
+`js/curtain-call.js`: the last section is a dark stage and the cursor is a follow-spot (on phones you drag, or the spot wanders on its own). Hidden in the dark, all 100 medals are laid out to spell **100**. Every medal the spotlight passes over stays faintly lit and the "medals found" counter goes up. Find all of them, or press **Bring up the house lights**, and the stage lights up with gold confetti. **Encore** scrolls back to the top. The "100" shape is defined in `GLYPHS` at the top of the file.

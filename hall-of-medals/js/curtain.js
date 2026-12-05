@@ -106,7 +106,7 @@
     const panelW = leftPanel.clientWidth;
     const grid = document.getElementById("main-grid");
     const gutter = Math.max(0, (stageW - grid.clientWidth) / 2);
-    const visible = Math.max(14, Math.min(gutter - 16, stageW * 0.07)); // px of bundle left on screen
+    const visible = Math.max(10, Math.min(gutter - 16, stageW * 0.07)); // px of bundle left on screen
 
     const step = (w) => (w / 100) * panelW * GATHER * 0.62;            // compressed fold spacing
     const bundleW = list.reduce((a, d) => a + step(d.widthPct), 0) + (list[list.length - 1].widthPct / 100) * panelW * GATHER * 0.38;

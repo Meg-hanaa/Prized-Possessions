@@ -80,6 +80,8 @@
       const sync = () => {
         btn.setAttribute("aria-pressed", String(enabled));
         btn.setAttribute("aria-label", enabled ? "Turn medal sound off" : "Turn medal sound on");
+        const label = btn.querySelector(".sound-label");
+        if (label) label.textContent = enabled ? "Sound on" : "Sound off";
       };
       sync();
       btn.addEventListener("click", () => {
