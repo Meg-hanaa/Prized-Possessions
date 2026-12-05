@@ -6,6 +6,11 @@
   <title>The Hall of Medals</title>
   <meta name="description" content="A Collection of 100 Medals, staged like a classic theatre performance.">
   <meta name="theme-color" content="#0d0a08">
+  <script>
+    // always open at the curtain — don't let the browser jump back to an old scroll position
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("pagehide", function () { window.scrollTo(0, 0); });
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

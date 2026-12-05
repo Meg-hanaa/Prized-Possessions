@@ -5,26 +5,15 @@
   "use strict";
   const U = HOM.utils;
 
-  /* ---------- remember where the visitor was ----------
-     The browser's own scroll restore fires before the grid and the curtain's
-     pinned scroll space exist, so it lands in the wrong place. We do it ourselves
-     once the page is fully built. */
-  const SCROLL_KEY = "hom-scroll";
+  /* ---------- every visit (and every reload) starts at the curtain ----------
+     The browser would otherwise jump back to the old scroll position before the
+     page is built and land somewhere random (usually the bow). */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const saveScroll = () => { try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))); } catch (e) {} };
-  window.addEventListener("scroll", U.debounce(saveScroll, 150), { passive: true });
-  window.addEventListener("pagehide", saveScroll);
-
+  window.scrollTo(0, 0);
   let userMoved = false;
   ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) =>
     window.addEventListener(ev, () => (userMoved = true), { once: true, passive: true }));
-
-  function restoreScroll() {
-    let y = 0;
-    try { y = parseInt(sessionStorage.getItem(SCROLL_KEY), 10) || 0; } catch (e) {}
-    if (y <= 0 || userMoved) return;
-    window.scrollTo(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
-  }
+  const toTop = () => { if (!userMoved) window.scrollTo(0, 0); };
 
   function showLoadError(err) {
     console.error("[Hall of Medals] could not load data/medals.json", err);
@@ -89,13 +78,11 @@
     HOM.finale.init();           // Act 3
     HOM.curtainCall.init();      // the ending
 
-    // go back to where the visitor was, now that the layout (incl. pin spacing) exists
     ScrollTrigger.refresh();
-    restoreScroll();
+    toTop();
 
-    // fonts / images can shift the layout slightly → recalc, and re-apply the
-    // saved position unless the visitor has already started scrolling
-    const settle = () => { ScrollTrigger.refresh(); restoreScroll(); };
+    // fonts / images can shift the layout slightly → recalc
+    const settle = () => { ScrollTrigger.refresh(); toTop(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
     if (document.readyState === "complete") setTimeout(settle, 0);
     else window.addEventListener("load", settle);
